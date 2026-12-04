@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, nocache, noai, noimageai" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+  <meta name="baiduspider" content="noindex, nofollow" />
+  <meta name="bingbot" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>内部资料访问验证</title>
+  <style id="gateStyle">
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #f4f6fb 48%, #f8fafc 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .gate-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 34px 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    .gate-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+    .gate-title { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .gate-sub { font-size: 13.5px; color: #64748b; margin-bottom: 22px; }
+    .gate-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 15px;
+      text-align: center;
+      letter-spacing: 1px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .gate-input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+    .gate-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .gate-btn:hover { background: #1d4ed8; }
+    .gate-err { color: #dc2626; font-size: 13px; margin-top: 10px; min-height: 20px; }
+    .hidden { display: none !important; }
+  </style>
+  <style id="appStyle"></style>
+</head>
+<body>
+  <div id="gateWrap" class="gate-wrap">
+    <div class="gate-card">
+      <div class="gate-icon">🔒</div>
+      <h1 class="gate-title">内部资料访问验证</h1>
+      <p class="gate-sub">请输入群内访问口令解锁内容</p>
+      <input id="gateInput" class="gate-input" type="password" placeholder="输入访问口令" autocomplete="off" />
+      <button id="gateBtn" class="gate-btn">验证并进入</button>
+      <div id="gateErr" class="gate-err"></div>
+    </div>
+  </div>
+
+  <div id="appRoot" class="hidden"></div>
+
+  <script src="./payload.js"></script>
+  <script>
+    const CryptoLite = (() => {
+      const K = new Uint32Array([
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ]);
+      function sha256(bytes) {
+        const l = bytes.length, bitLen = l * 8, paddedLen = Math.ceil((l + 9) / 64) * 64;
+        const buf = new Uint8Array(paddedLen); buf.set(bytes); buf[l] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+        dv.setUint32(paddedLen - 4, bitLen >>> 0, false);
+        let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+        const w = new Uint32Array(64);
+        for (let i = 0; i < paddedLen; i += 64) {
+          for (let j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
+          for (let j = 16; j < 64; j++) {
+            const s0 = ((w[j-15]>>>7)|(w[j-15]<<25)) ^ ((w[j-15]>>>18)|(w[j-15]<<14)) ^ (w[j-15]>>>3);
+            const s1 = ((w[j-2]>>>17)|(w[j-2]<<15)) ^ ((w[j-2]>>>19)|(w[j-2]<<13)) ^ (w[j-2]>>>10);
+            w[j] = (w[j-16] + s0 + w[j-7] + s1) >>> 0;
+          }
+          let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+          for (let j = 0; j < 64; j++) {
+            const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
+            const ch = (e & f) ^ ((~e) & g);
+            const t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+            const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
+            const maj = (a & b) ^ (a & c) ^ (b & c);
+            const t2 = (S0 + maj) >>> 0;
+            h=g; g=f; f=e; e=(d+t1)>>>0; d=c; c=b; b=a; a=(t1+t2)>>>0;
+          }
+          h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+          h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+        }
+        const out = new Uint8Array(32), odv = new DataView(out.buffer);
+        [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, idx) => odv.setUint32(idx*4, v, false));
+        return out;
+      }
+      function hmac(key, msg) {
+        let k = key.length > 64 ? sha256(key) : key;
+        const ipad = new Uint8Array(64), opad = new Uint8Array(64);
+        for (let i = 0; i < 64; i++) { const b = i < k.length ? k[i] : 0; ipad[i] = b ^ 0x36; opad[i] = b ^ 0x5c; }
+        const inner = new Uint8Array(64 + msg.length); inner.set(ipad); inner.set(msg, 64);
+        const ih = sha256(inner);
+        const outer = new Uint8Array(96); outer.set(opad); outer.set(ih, 64);
+        return sha256(outer);
+      }
+      function pbkdf2(passwordBytes, salt, iterations, dkLen) {
+        const blocks = Math.ceil(dkLen / 32), out = new Uint8Array(blocks * 32);
+        for (let b = 1; b <= blocks; b++) {
+          const sb = new Uint8Array(salt.length + 4); sb.set(salt);
+          new DataView(sb.buffer).setUint32(salt.length, b, false);
+          let u = hmac(passwordBytes, sb), t = new Uint8Array(u);
+          for (let i = 1; i < iterations; i++) { u = hmac(passwordBytes, u); for (let j = 0; j < 32; j++) t[j] ^= u[j]; }
+          out.set(t, (b - 1) * 32);
+        }
+        return out.slice(0, dkLen);
+      }
+      function b64ToBytes(b64) {
+        const bin = atob(b64), arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+      function decryptPayload(passphrase, bundle) {
+        const enc = new TextEncoder();
+        const salt = b64ToBytes(bundle.s), nonce = b64ToBytes(bundle.n), ct = b64ToBytes(bundle.c), tag = b64ToBytes(bundle.t);
+        const dk = pbkdf2(enc.encode(passphrase.trim()), salt, bundle.i, 64);
+        const encKey = dk.slice(0, 32), macKey = dk.slice(32, 64);
+        const macInput = new Uint8Array(nonce.length + ct.length);
+        macInput.set(nonce); macInput.set(ct, nonce.length);
+        const calcTag = hmac(macKey, macInput);
+        let diff = 0; for (let i = 0; i < 32; i++) diff |= (calcTag[i] ^ tag[i]);
+        if (diff !== 0) return null;
+        const plain = new Uint8Array(ct.length), ctrBuf = new Uint8Array(nonce.length + 4);
+        ctrBuf.set(nonce); const ctrDv = new DataView(ctrBuf.buffer);
+        for (let off = 0, blk = 0; off < ct.length; off += 32, blk++) {
+          ctrDv.setUint32(nonce.length, blk, false);
+          const ks = hmac(encKey, ctrBuf), lim = Math.min(32, ct.length - off);
+          for (let j = 0; j < lim; j++) plain[off + j] = ct[off + j] ^ ks[j];
+        }
+        return JSON.parse(new TextDecoder().decode(plain));
+      }
+      return { decryptPayload };
+    })();
+
+    const PASS_KEY = "yr_kb_portal_pass_v1";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg || "已复制到剪贴板";
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    window.copyText = function(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast("已复制到剪贴板")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    };
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("已复制到剪贴板");
+    }
+
+    window.copyDigest = function() {
+      const el = document.getElementById("digestContent");
+      if (el) {
+        window.copyText(el.innerText);
+        showToast("群发简报已复制，可直接粘贴到微信群！");
+      }
+    };
+
+    function mountApp(data) {
+      document.title = data.title || "知识库速查版";
+      document.getElementById("gateStyle").disabled = true;
+      document.getElementById("appStyle").textContent = data.css;
+      document.getElementById("gateWrap").classList.add("hidden");
+      const root = document.getElementById("appRoot");
+      root.innerHTML = data.html;
+      root.classList.remove("hidden");
+
+      const tabs = root.querySelectorAll(".tab");
+      const sections = root.querySelectorAll(".section");
+      tabs.forEach(btn => {
+        btn.addEventListener("click", () => {
+          tabs.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.cat;
+          sections.forEach(sec => {
+            if (cat === "all" || sec.dataset.section === cat) sec.classList.remove("hidden");
+            else sec.classList.add("hidden");
+          });
+        });
+      });
+
+      const searchInput = root.querySelector("#searchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => {
+          const q = searchInput.value.trim().toLowerCase();
+          if (q) {
+            tabs.forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+            sections.forEach(sec => sec.classList.remove("hidden"));
+          }
+          root.querySelectorAll(".searchable").forEach(el => {
+            const match = !q || el.innerText.toLowerCase().includes(q);
+            el.classList.toggle("hidden", !match);
+          });
+        });
+      }
+    }
+
+    function tryUnlock(pass, silent) {
+      const err = document.getElementById("gateErr");
+      if (!window.__ENC_PAYLOAD__) {
+        err.textContent = "未加载加密数据包，请检查 payload.js";
+        return false;
+      }
+      try {
+        const data = CryptoLite.decryptPayload(pass, window.__ENC_PAYLOAD__);
+        if (!data) {
+          if (!silent) err.textContent = "口令不正确，请向群主/导师获取最新口令";
+          return false;
+        }
+        try { localStorage.setItem(PASS_KEY, pass.trim()); } catch (e) {}
+        mountApp(data);
+        return true;
+      } catch (e) {
+        if (!silent) err.textContent = "解密失败，请重试";
+        return false;
+      }
+    }
+
+    document.getElementById("gateBtn").onclick = () => {
+      const v = document.getElementById("gateInput").value;
+      if (!v.trim()) { document.getElementById("gateErr").textContent = "请输入口令"; return; }
+      tryUnlock(v, false);
+    };
+    document.getElementById("gateInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("gateBtn").click();
+    });
+
+    // Auto-unlock via URL hash (#yr2026) or remembered localStorage
+    (function autoInit() {
+      const hashPass = decodeURIComponent((location.hash || "").replace(/^#/, "").trim());
+      if (hashPass && tryUnlock(hashPass, true)) return;
+      try {
+        const saved = localStorage.getItem(PASS_KEY);
+        if (saved && tryUnlock(saved, true)) return;
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
