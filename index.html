@@ -1006,7 +1006,7 @@
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js"></script>
+  <script src="./payload.js?v=26513be1"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1127,7 +1127,7 @@
     })();
 
     /* ===== App State & Renderer ===== */
-    const STORAGE_KEY = "yr_ppt_guide_v4_state";
+    let STORAGE_KEY = "yr_ppt_guide_v4_state";
     const PASS_KEY = "yr_ppt_guide_v4_pass";
     let DATA = null;
     let STATE = {
@@ -1139,6 +1139,7 @@
     };
 
     function loadState() {
+      STATE = { activeStep: 1, doneSteps: {}, doneSubs: {}, doneChecks: {}, learnerName: "" };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) STATE = Object.assign(STATE, JSON.parse(raw));
@@ -1565,6 +1566,7 @@
       const decoded = CryptoLite.decryptPayload(pass, window.__ENC_PAYLOAD__);
       if (!decoded) return false;
       DATA = decoded;
+      STORAGE_KEY = (DATA.meta && DATA.meta.storageKey) ? DATA.meta.storageKey : "yr_ppt_guide_v4_state";
       try { localStorage.setItem(PASS_KEY, pass.trim()); } catch (e) {}
       loadState();
       const sp = parseInt(new URLSearchParams(location.search).get("step") || "", 10);
