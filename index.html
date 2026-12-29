@@ -1011,7 +1011,7 @@
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=bee501c1"></script>
+  <script src="./payload.js?v=e8451f7c"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1189,7 +1189,7 @@
       const c=DATA.center, modal=document.getElementById('updates'), rb=document.getElementById('releaseBtn');
       rb.textContent=c[0];
       rb.onclick=()=>{
-        modal.innerHTML='<header><button style="float:right" id="dismiss">'+c[10]+'</button><small>'+c[1]+'</small><h2 id="relTitle">'+c[0]+' · '+c[2]+'</h2>'+c[3]+'</header><section><b>'+c[4]+'</b>'+[...DATA.releases,{title:c[5],desc:c[6],size:DATA.fullSize,name:DATA.filename,data:DATA.file}].map((r,i)=>'<div class="relrow"><div><b>'+r.title+'</b><span>'+r.desc+' · '+r.size+'</span></div><a download="'+escapeHtml(r.name)+'" href="data:application/zip;base64,'+r.data+'">'+c[i===2?6:7]+' ↓</a></div>').join('')+'<p>'+c[8]+'</p><button id="releaseHelp">'+c[9]+'</button><details><summary>'+c[11]+'</summary><p>'+c[12]+'<br>'+c[13]+'</p></details></section>';
+        modal.innerHTML='<header><button style="float:right" id="dismiss">'+c[10]+'</button><small>'+c[1]+'</small><h2 id="relTitle">'+c[0]+' · '+c[2]+'</h2>'+c[3]+'</header><section><b>'+c[4]+'</b>'+[...DATA.releases,{title:c[5],desc:c[6],size:DATA.fullSize,name:DATA.filename,data:DATA.file}].map((r,i)=>'<div class="relrow"><div><b>'+r.title+'</b><span>'+r.desc+' · '+r.size+'</span></div><a download="'+escapeHtml(r.name)+'" href="data:application/zip;base64,'+r.data+'">'+c[i===DATA.releases.length?6:7]+' ↓</a></div>').join('')+'<p>'+c[8]+'</p><button id="releaseHelp">'+c[9]+'</button><details><summary>'+c[11]+'</summary><p>'+c[12]+'<br>'+c[13]+'</p></details></section>';
         modal.querySelector('#dismiss').onclick=()=>modal.close();
         modal.querySelector('#releaseHelp').onclick=()=>{modal.close();document.querySelectorAll('.nav-item')[1].click();document.getElementById('mainCard').scrollIntoView({block:'start'})};
         modal.showModal();
@@ -1318,7 +1318,7 @@
             </div>`;
           });
         }
-        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 v5.2 完整包 ↓</a></p>';
+        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 v5.2.1 完整包 ↓</a></p>';
         if (sub.prompts && sub.prompts.length) {
           sub.prompts.forEach((p, pIdx) => {
             html += `<div class="prompt-box" data-pbox="${step.id}_${idx}_${pIdx}">
