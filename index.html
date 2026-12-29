@@ -925,8 +925,13 @@
       .prompt-copy-btn { display: none !important; }
     }
   </style>
-</head>
-<body>
+<style>
+#releaseBtn{color:#fff;background:#106459;border:none;font-weight:700}
+#updates{padding:0;border:0;border-radius:19px;width:min(650px,94vw);max-height:91vh;color:#15344b;background:#fff;box-shadow:0 20px 64px #09273833;margin:auto;font:15px/1.55 "Microsoft YaHei",sans-serif}
+#updates::backdrop{background:#1228379c}#updates header{background:#0d3848;color:white;padding:24px 28px}#updates h2{font-size:26px;margin:7px 0}#updates small{color:#9ee4d0;letter-spacing:1px}#updates section{padding:20px 28px}#updates p{margin:8px 0;color:#496378}#updates .relrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #dae5e9}#updates b{font-size:17px}#updates .relrow span{display:block;font-size:13px;color:#526d78}#updates a,#updates button{cursor:pointer;font:inherit;border:none;text-decoration:none;border-radius:9px}#updates a{background:#0f6a60;color:white;padding:10px 14px;white-space:nowrap;font-size:14px;font-weight:bold}#updates button{padding:6px 10px;background:#e4f1ee;color:#155851}#updates details{margin-top:14px}#updates summary{cursor:pointer}#updates .relrow:last-of-type a{background:#e2f0f7;color:#163e60}
+@media(max-width:650px){#updates header,#updates section{padding:16px}#updates h2{font-size:21px}#updates .relrow{flex-wrap:wrap}.topbar{position:static}.topbar-inner{flex-wrap:wrap}}@media print{#updates{display:none}}
+</style></head>
+<body><dialog id="updates" aria-labelledby="relTitle"></dialog>
   <!-- Access Verification Gate (zero plaintext tutorial content exposed prior to unlock) -->
   <div id="gate" class="gate-wrap">
     <div class="gate-card">
@@ -953,7 +958,7 @@
             <div class="brand-sub" id="brandSub"></div>
           </div>
         </div>
-        <div class="top-actions">
+        <div class="top-actions"><button class="btn" id="releaseBtn"></button>
           <div class="progress-pill">
             <span id="progressText">总进度 0/13</span>
             <div class="progress-bar-mini"><div class="progress-bar-fill" id="progressFill"></div></div>
@@ -1006,7 +1011,7 @@
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=6332e092"></script>
+  <script src="./payload.js?v=bee501c1"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1181,6 +1186,14 @@
     }
 
     function renderAll() {
+      const c=DATA.center, modal=document.getElementById('updates'), rb=document.getElementById('releaseBtn');
+      rb.textContent=c[0];
+      rb.onclick=()=>{
+        modal.innerHTML='<header><button style="float:right" id="dismiss">'+c[10]+'</button><small>'+c[1]+'</small><h2 id="relTitle">'+c[0]+' · '+c[2]+'</h2>'+c[3]+'</header><section><b>'+c[4]+'</b>'+[...DATA.releases,{title:c[5],desc:c[6],size:DATA.fullSize,name:DATA.filename,data:DATA.file}].map((r,i)=>'<div class="relrow"><div><b>'+r.title+'</b><span>'+r.desc+' · '+r.size+'</span></div><a download="'+escapeHtml(r.name)+'" href="data:application/zip;base64,'+r.data+'">'+c[i===2?6:7]+' ↓</a></div>').join('')+'<p>'+c[8]+'</p><button id="releaseHelp">'+c[9]+'</button><details><summary>'+c[11]+'</summary><p>'+c[12]+'<br>'+c[13]+'</p></details></section>';
+        modal.querySelector('#dismiss').onclick=()=>modal.close();
+        modal.querySelector('#releaseHelp').onclick=()=>{modal.close();document.querySelectorAll('.nav-item')[1].click();document.getElementById('mainCard').scrollIntoView({block:'start'})};
+        modal.showModal();
+      };
       document.title = DATA.meta.title;
       document.getElementById("brandBadge").textContent = DATA.meta.badge || "PPT";
       document.getElementById("brandTitle").textContent = DATA.meta.title;
@@ -1305,7 +1318,7 @@
             </div>`;
           });
         }
-        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 ZIP ↓</a></p>';
+        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 v5.2 完整包 ↓</a></p>';
         if (sub.prompts && sub.prompts.length) {
           sub.prompts.forEach((p, pIdx) => {
             html += `<div class="prompt-box" data-pbox="${step.id}_${idx}_${pIdx}">
