@@ -1006,7 +1006,7 @@
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=e10c70ae"></script>
+  <script src="./payload.js?v=23dda687"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1127,8 +1127,8 @@
     })();
 
     /* ===== App State & Renderer ===== */
-    let STORAGE_KEY = "yr_ppt_guide_v4_state";
-    const PASS_KEY = "yr_ppt_guide_v4_pass";
+    let STORAGE_KEY = "yr_ppt_guide_v5_state";
+    const PASS_KEY = "yr_ppt_guide_v5_pass";
     let DATA = null;
     let STATE = {
       activeStep: 1,
@@ -1305,6 +1305,7 @@
             </div>`;
           });
         }
+        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 ZIP ↓</a></p>';
         if (sub.prompts && sub.prompts.length) {
           sub.prompts.forEach((p, pIdx) => {
             html += `<div class="prompt-box" data-pbox="${step.id}_${idx}_${pIdx}">
@@ -1362,6 +1363,8 @@
 
       const main = document.getElementById("mainCard");
       main.innerHTML = html;
+      const dl=main.querySelector('#getPack');
+      if(dl){dl.download=DATA.filename;dl.href='data:application/zip;base64,'+DATA.file;}
 
       // Bind substep toggles
       main.querySelectorAll("[data-sub]").forEach(btn => {
@@ -1566,7 +1569,7 @@
       const decoded = CryptoLite.decryptPayload(pass, window.__ENC_PAYLOAD__);
       if (!decoded) return false;
       DATA = decoded;
-      STORAGE_KEY = (DATA.meta && DATA.meta.storageKey) ? DATA.meta.storageKey : "yr_ppt_guide_v4_state";
+      STORAGE_KEY = (DATA.meta && DATA.meta.storageKey) ? DATA.meta.storageKey : "yr_ppt_guide_v5_state";
       try { localStorage.setItem(PASS_KEY, pass.trim()); } catch (e) {}
       loadState();
       const sp = parseInt(new URLSearchParams(location.search).get("step") || "", 10);
