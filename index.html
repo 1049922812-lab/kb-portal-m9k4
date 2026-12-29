@@ -930,7 +930,42 @@
 #updates{padding:0;border:0;border-radius:19px;width:min(650px,94vw);max-height:91vh;color:#15344b;background:#fff;box-shadow:0 20px 64px #09273833;margin:auto;font:15px/1.55 "Microsoft YaHei",sans-serif}
 #updates::backdrop{background:#1228379c}#updates header{background:#0d3848;color:white;padding:24px 28px}#updates h2{font-size:26px;margin:7px 0}#updates small{color:#9ee4d0;letter-spacing:1px}#updates section{padding:20px 28px}#updates p{margin:8px 0;color:#496378}#updates .relrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #dae5e9}#updates b{font-size:17px}#updates .relrow span{display:block;font-size:13px;color:#526d78}#updates a,#updates button{cursor:pointer;font:inherit;border:none;text-decoration:none;border-radius:9px}#updates a{background:#0f6a60;color:white;padding:10px 14px;white-space:nowrap;font-size:14px;font-weight:bold}#updates button{padding:6px 10px;background:#e4f1ee;color:#155851}#updates details{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:#eef7f5}#updates summary{cursor:pointer;color:#0b6056;font-weight:700}#updates h3{font-size:16px;margin:16px 0 4px}#updates details p{line-height:1.7;margin:5px 0}#updates .relrow:last-of-type a{background:#e2f0f7;color:#163e60}
 @media(max-width:650px){#updates header,#updates section{padding:16px}#updates h2{font-size:21px}#updates .relrow{flex-wrap:wrap}.topbar{position:static}.topbar-inner{flex-wrap:wrap}}@media print{#updates{display:none}}
-</style></head>
+</style>
+<style>
+:root{--card:#fff;--soft:#f5f6f5;--primary:#19685e;--primary-soft:#e9f3ef;--border:#e1e5e2;--text:#24312e;--text-2:#42524c;--muted:#63736d}
+body{background:#f4f5f1}
+.layout{grid-template-columns:238px minmax(0,1fr);max-width:1320px;gap:24px}
+.sidebar,.main-card{border-radius:12px;box-shadow:none}
+.side-footer #resetProgressBtn{border:0;background:transparent;color:#63736d;font-size:12px;width:auto;padding:3px 0}.side-footer{margin-top:8px;padding-top:8px}.phase-head{display:none}.nav-item{padding:12px 10px}.nav-item.active{background:#e9f3ef}.nav-item.active .nav-title{color:#19685e}
+.nav-item.active .nav-num{background:#19685e}.nav-sub{font-size:12px}
+.step-header{padding:32px 34px 25px;background:#fff;border-bottom:1px solid #e1e5e2}
+.step-h1{font-size:32px;letter-spacing:-.02em;font-weight:800;line-height:1.25;color:#20322c}
+.step-summary{font-size:17px;line-height:1.75;max-width:46em;color:#42524c}
+.phase-pill{background:transparent;border:0;padding:0;color:#19685e;font-size:13px}
+.status-chip{background:transparent;border:0;padding:0;color:#69756f}
+.step-body{padding:8px 34px 24px}
+.substep-card{border:0;border-bottom:1px solid #e1e5e2;border-radius:0;padding:24px 0;margin:0;background:transparent}
+.lesson-title{font-size:21px;margin:0 0 10px;color:#24312e;line-height:1.4}
+.bullet-list{padding:0;list-style:none;font-size:16px;line-height:1.7;margin:0 0 14px}
+.case-figures{display:grid;gap:10px}.case-figures.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.substep-figure{padding:0;margin:5px 0 10px;border:none;background:transparent;border-radius:0;text-align:left}
+.substep-figure img{width:100%;border:1px solid #e2e8e0;border-radius:6px;object-fit:contain}
+.substep-figure figcaption{font-size:13px;color:#63736d;margin:7px 0}
+.think{background:#f2f6f1;border-left:3px solid #19685e;padding:14px 16px;margin:16px 0}
+.think h4{font-size:13px;margin:0 0 5px;color:#19685e}.think p{font-size:15px;line-height:1.65;margin:0 0 8px}
+.think summary,.reference-card summary{cursor:pointer;font-weight:650;color:#19685e;list-style-position:inside}
+.think details p{margin:10px 0 0;color:#42524c}
+.reference-card{padding:14px 0}.reference-card>summary{font-size:15px;color:#42524c}
+.reference-content{padding:16px 0 0}
+.prompt-box{background:#eef4f1;color:#20322c;border:1px solid #d9e9e1;padding:12px 14px;margin:14px 0 0}
+.prompt-label{color:#567069}.prompt-code{color:#20322c;font-size:15px;white-space:pre-wrap}
+.prompt-copy-btn{background:#fff;border:1px solid #b7d2c7;color:#19685e}
+.prompt-box.copied{background:#e0f2e6;color:#19685e}.btn-primary{background:#19685e;border-color:#19685e}.btn-primary:hover{background:#155b52}
+.checklist{background:#f5f6f5;border:0;margin-top:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}.sidebar{position:static}.phase-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.step-header{padding:22px 20px 18px}.step-h1{font-size:26px}.step-body{padding:4px 20px 18px}.case-figures.trio{grid-template-columns:1fr}.nav-sub{display:none}}
+@media(max-width:480px){.layout{padding:0 9px;margin:10px auto}.step-header,.step-body{padding-left:15px;padding-right:15px}.step-footer{flex-wrap:wrap}.footer-right{flex-wrap:wrap}.lesson-title{font-size:19px}.step-summary{font-size:16px}}
+</style>
+</head>
 <body><dialog id="updates" aria-labelledby="relTitle"></dialog>
   <!-- Access Verification Gate (zero plaintext tutorial content exposed prior to unlock) -->
   <div id="gate" class="gate-wrap">
@@ -960,7 +995,7 @@
         </div>
         <div class="top-actions"><button class="btn" id="releaseBtn"></button>
           <div class="progress-pill">
-            <span id="progressText">总进度 0/13</span>
+            <span id="progressText">总进度 0/6</span>
             <div class="progress-bar-mini"><div class="progress-bar-fill" id="progressFill"></div></div>
           </div>
           <button class="btn btn-primary" id="openReportTop">📋 生成群汇报</button>
@@ -974,8 +1009,8 @@
       <aside class="sidebar">
         <div id="sidebarNav"></div>
         <div class="side-footer">
-          <button class="btn btn-primary" id="openReportSide">生成进度汇报发群里</button>
-          <button class="btn" id="resetProgressBtn">重置全部勾选进度</button>
+          
+          <button class="btn" id="resetProgressBtn">重置进度</button>
         </div>
       </aside>
       <main class="main-card" id="mainCard"></main>
@@ -1011,7 +1046,7 @@
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=27fe72db"></script>
+  <script src="./payload.js?v=4d2a5deb"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1191,7 +1226,7 @@
       rb.onclick=()=>{
         modal.innerHTML='<header><button style="float:right" id="dismiss">'+c[10]+'</button><small>'+c[1]+'</small><h2 id="relTitle">'+c[0]+' · '+c[2]+'</h2>'+c[3]+'</header><section><details id="vHistory"><summary>'+escapeHtml(c[11])+'</summary>'+DATA.history.map(([h,...ps])=>'<h3>'+escapeHtml(h)+'</h3>'+ps.map(x=>'<p>'+escapeHtml(x)+'</p>').join('')).join('')+'</details><b>'+c[4]+'</b>'+[...DATA.releases,{title:c[5],desc:c[6],size:DATA.fullSize,name:DATA.filename,data:DATA.file}].map((r,i)=>'<div class="relrow"><div><b>'+r.title+'</b><span>'+r.desc+' · '+r.size+'</span></div><a download="'+escapeHtml(r.name)+'" href="data:application/zip;base64,'+r.data+'">'+c[i===DATA.releases.length?6:7]+' ↓</a></div>').join('')+'<p>'+c[8]+'</p><button id="releaseHelp">'+c[9]+'</button></section>';
         modal.querySelector('#dismiss').onclick=()=>modal.close();
-        modal.querySelector('#releaseHelp').onclick=()=>{modal.close();document.querySelectorAll('.nav-item')[1].click();document.querySelector('#mainCard .prompt-box').scrollIntoView({block:'center'})};
+        modal.querySelector('#releaseHelp').onclick=()=>{modal.close();document.querySelectorAll('.nav-item')[0].click();const d=document.querySelectorAll('#mainCard .reference-card')[2];if(d){d.open=true;d.scrollIntoView({block:'center'})}};
         modal.showModal();
       };
       document.title = DATA.meta.title;
@@ -1273,7 +1308,7 @@
       let html = `
         <div class="step-header">
           <div class="step-meta-row">
-            <span class="phase-pill">${escapeHtml(phase.title)} · 第 ${step.id}/${DATA.steps.length} 步</span>
+            <span class="phase-pill">${escapeHtml(phase.title)} · 第 ${step.id}/${DATA.steps.length} 章</span>
             <span class="status-chip${isDone ? " done" : ""}">${isDone ? "✅ 已完成" : "⏳ 待完成"}</span>
           </div>
           <h2 class="step-h1">${escapeHtml(step.title)}</h2>
@@ -1282,23 +1317,16 @@
         ${step.phase === "p3" ? `<div class="case-banner">🎯 <span>${escapeHtml(DATA.meta.caseNote)}</span></div>` : ""}
         <div class="step-body">
           ${buildCalloutHtml(step.introCallout)}
-          <div class="substep-progress-bar">
-            <span>本步共 ${subTotal} 个实操小节（可逐节点击右侧「标记完成」跟踪进度）</span>
-            <strong>小步进度 ${subDoneCnt}/${subTotal}</strong>
-          </div>
+          
       `;
 
       step.substeps.forEach((sub, idx) => {
         const subKey = `${step.id}_${idx}`;
         const sDone = !!STATE.doneSubs[subKey];
-        html += `<div class="substep-card${sDone ? " sub-done" : ""}">
-          <div class="substep-head">
-            <div class="substep-title-wrap">
-              <span class="step-badge">STEP ${idx + 1}</span>
-              <span class="substep-title">${escapeHtml(sub.title)}</span>
-            </div>
-            <button class="sub-toggle${sDone ? " done" : ""}" data-sub="${subKey}">${sDone ? "✓ 已完成" : "标记完成"}</button>
-          </div>`;
+        html += sub.collapsed
+          ? `<details class="substep-card reference-card"><summary>${escapeHtml(sub.title)}</summary><div class="reference-content">`
+          : `<section class="substep-card"><h3 class="lesson-title">${escapeHtml(sub.title)}</h3>`;
+        let actionHtml = "";
 
         if (sub.bullets && sub.bullets.length) {
           html += `<ul class="bullet-list">${sub.bullets.map(b => `<li>${fmtInline(b)}</li>`).join("")}</ul>`;
@@ -1318,10 +1346,10 @@
             </div>`;
           });
         }
-        if(sub.download) html+='<p><a class="btn btn-primary" id="getPack">下载 v5.2.1 完整包 ↓</a></p>';
+        if(sub.download) actionHtml+='<p><a class="btn btn-primary" id="getPack">下载 v5.2.1 完整包 ↓</a></p>';
         if (sub.prompts && sub.prompts.length) {
           sub.prompts.forEach((p, pIdx) => {
-            html += `<div class="prompt-box" data-pbox="${step.id}_${idx}_${pIdx}">
+            actionHtml += `<div class="prompt-box" data-pbox="${step.id}_${idx}_${pIdx}">
               <div class="prompt-top">
                 <span class="prompt-label">${escapeHtml(p.label)}</span>
                 <button class="prompt-copy-btn" data-copy-idx="${idx}_${pIdx}">📋 一键复制</button>
@@ -1343,18 +1371,24 @@
         }
         if (sub.callout) html += buildCalloutHtml(sub.callout);
         if (sub.figures && sub.figures.length) {
+          html += `<div class="case-figures${sub.figures.length === 3 && !sub.collapsed ? " trio" : ""}">`;
           sub.figures.forEach(fig => {
             html += `<figure class="substep-figure">
               <img src="./img/${escapeHtml(fig.src)}" alt="${escapeHtml(fig.caption)}" data-zoom="1" />
               <figcaption>${escapeHtml(fig.caption)}</figcaption>
             </figure>`;
           });
+          html += "</div>";
         }
-        html += `</div>`;
+        if (sub.question) {
+          html += `<div class="think"><h4>先想一想</h4><p>${escapeHtml(sub.question)}</p><details><summary>查看参考判断</summary><p>${escapeHtml(sub.answer)}</p></details></div>`;
+        }
+        html += actionHtml;
+        html += sub.collapsed ? "</div></details>" : "</section>";
       });
 
       if (step.checklist && step.checklist.length) {
-        html += `<div class="checklist"><div class="checklist-title">✅ 本步完成自检</div>`;
+        html += `<div class="checklist"><div class="checklist-title">✅ 学完这一章，我能做到</div>`;
         step.checklist.forEach((chk, cIdx) => {
           const ckKey = `${step.id}_${cIdx}`;
           const checked = !!STATE.doneChecks[ckKey];
@@ -1365,11 +1399,11 @@
 
       html += `</div>
         <div class="step-footer">
-          <button class="btn" id="prevBtn" ${step.id === 1 ? "disabled" : ""}>← 上一步</button>
+          <button class="btn" id="prevBtn" ${step.id === 1 ? "disabled" : ""}>← 上一章</button>
           <div class="footer-right">
             <button class="btn" id="markOnlyBtn">${isDone ? "取消完成标记" : "仅标记为已完成"}</button>
             <button class="btn ${isLast ? "btn-success" : "btn-primary"}" id="nextDoneBtn">
-              ${isLast ? "🎉 完成全部步骤并生成汇报" : "完成并进入下一步 →"}
+              ${isLast ? "🎉 完成课程并生成汇报" : "完成并进入下一章 →"}
             </button>
           </div>
         </div>`;
@@ -1491,12 +1525,13 @@
       DATA.steps.forEach(s => {
         html += `<section class="print-step"><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.summary)}</p>`;
         s.substeps.forEach((sub, idx) => {
-          html += `<h3>STEP ${idx + 1}：${escapeHtml(sub.title)}</h3>`;
+          html += `<h3>${escapeHtml(sub.title)}</h3>`;
           if (sub.bullets) html += `<ul>${sub.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
           if (sub.resources) sub.resources.forEach(r => { html += `<p><strong>${escapeHtml(r.title)}</strong>：${escapeHtml(r.url)}${r.code ? "（提取码：" + escapeHtml(r.code) + "）" : ""}</p>`; });
           if (sub.prompts) sub.prompts.forEach(p => { html += `<div class="prompt-box"><pre class="prompt-code">${escapeHtml(p.code)}</pre></div>`; });
           if (sub.bulletsAfter) html += `<ul>${sub.bulletsAfter.map(b => `<li>${b}</li>`).join("")}</ul>`;
           if (sub.table) html += buildTableHtml(sub.table);
+          if (sub.question) html += `<p><strong>思考：</strong>${escapeHtml(sub.question)}</p><p><strong>参考判断：</strong>${escapeHtml(sub.answer)}</p>`;
           if (sub.figures) sub.figures.forEach(f => { html += `<p><img src="./img/${escapeHtml(f.src)}" /><br/><small>${escapeHtml(f.caption)}</small></p>`; });
         });
         html += `</section>`;
@@ -1553,7 +1588,7 @@
       document.getElementById("reportPreview").textContent = buildReportText();
     };
     document.getElementById("openReportTop").onclick = openReportModal;
-    document.getElementById("openReportSide").onclick = openReportModal;
+    
     document.getElementById("closeReportBtn").onclick = () => document.getElementById("reportModal").classList.add("hidden");
     document.getElementById("closeReportBtn2").onclick = () => document.getElementById("reportModal").classList.add("hidden");
     document.getElementById("copyReportBtn").onclick = () => copyText(buildReportText());
