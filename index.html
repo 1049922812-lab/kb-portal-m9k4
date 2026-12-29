@@ -965,6 +965,33 @@ body{background:#f4f5f1}
 @media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}.sidebar{position:static}.phase-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.step-header{padding:22px 20px 18px}.step-h1{font-size:26px}.step-body{padding:4px 20px 18px}.case-figures.trio{grid-template-columns:1fr}.nav-sub{display:none}}
 @media(max-width:480px){.layout{padding:0 9px;margin:10px auto}.step-header,.step-body{padding-left:15px;padding-right:15px}.step-footer{flex-wrap:wrap}.footer-right{flex-wrap:wrap}.lesson-title{font-size:19px}.step-summary{font-size:16px}}
 </style>
+
+<style>
+.advanced-entry{width:100%;display:flex;flex-direction:column;gap:4px;text-align:left;padding:13px 12px;margin:12px 0 4px;background:#f3f6f2;border:1px solid #dce5dc;border-radius:9px;color:#254b43;font:inherit;cursor:pointer;font-weight:750}
+.advanced-entry-note{font-size:12px;font-weight:500;color:#63736d}
+.advanced-entry.active{background:#e0f0e8;border-color:#75a994}
+.advanced-body{padding:22px 34px 30px}
+.advanced-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.advanced-nav{display:flex;gap:9px;align-items:center;padding:12px;text-align:left;min-width:0;background:#f7f8f5;border:1px solid #e2e6df;color:#34443e;border-radius:7px;font:inherit;font-size:14px;cursor:pointer}
+.advanced-nav span{color:#63736d;font-size:12px;font-weight:700;flex-shrink:0}
+.advanced-nav.active{background:#19685e;color:#fff;border-color:#19685e}.advanced-nav.active span{color:#bfe3d4}
+.advanced-lesson{margin-top:27px;padding-top:20px;border-top:1px solid #e1e5e2;scroll-margin-top:95px}
+.advanced-lesson h2{font-size:25px;line-height:1.4;margin:0 0 19px;color:#24312e}
+.advanced-case-label{font-size:13px;color:#19685e;font-weight:750;margin:0 0 6px}
+.advanced-case-text{font-size:16px;line-height:1.7;margin:0 0 16px}
+.advanced-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:15px 0 24px}
+.advanced-tile{display:flex;flex-direction:column;gap:10px;padding:15px;min-height:88px;border:1px solid #dce2dd;border-top:4px solid #9aa6a0;background:#f7f8f5;border-radius:7px}
+.advanced-tile span{font-size:12px;color:#63736d;font-weight:650}.advanced-tile strong{font-size:17px;line-height:1.5;color:#24312e}
+.advanced-tile.green{border-top-color:#19685e;background:#eff6f1}.advanced-tile.red{border-top-color:#ad3734;background:#fcf3f1}.advanced-tile.blue{border-top-color:#254778;background:#f0f4fa}.advanced-tile.alert{border-top-color:#bd6246;background:#fcf5f0}
+.advanced-reason,.advanced-action{margin:20px 0;color:#34443e;line-height:1.75}
+.advanced-reason h3,.advanced-action h3{margin:0 0 5px;font-size:17px;color:#20322c}.advanced-reason p{margin:0;font-size:15px}
+.advanced-action ol{margin:0;padding-left:22px;font-size:15px}.advanced-action li{padding:2px 0}
+.advanced-example{border-left:3px solid #19685e;background:#f4f7f2;padding:12px 15px;margin:15px 0}.advanced-example span{font-size:12px;font-weight:750;color:#19685e}.advanced-example p{margin:4px 0 0;line-height:1.6}
+.advanced-footer{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+@media(max-width:900px){.advanced-body{padding:18px 20px}.advanced-entry{flex-direction:row;align-items:center;justify-content:space-between}.advanced-index{grid-template-columns:repeat(2,minmax(0,1fr))}.advanced-tile{min-height:70px}}
+@media(max-width:480px){.advanced-body{padding:15px}.advanced-nav{font-size:13px;padding:8px}.advanced-nav span{font-size:11px}.advanced-lesson h2{font-size:21px}.advanced-tiles{grid-template-columns:1fr;gap:7px}.advanced-tile{padding:11px;min-height:0;gap:4px}}
+@media print{.advanced-tiles{display:block}.advanced-tile{display:inline-block;vertical-align:top;min-height:0;margin:3px}.advanced-case-text,.advanced-reason,.advanced-action{break-inside:avoid}}
+</style>
 </head>
 <body><dialog id="updates" aria-labelledby="relTitle"></dialog>
   <!-- Access Verification Gate (zero plaintext tutorial content exposed prior to unlock) -->
@@ -1008,6 +1035,9 @@ body{background:#f4f5f1}
     <div class="layout">
       <aside class="sidebar">
         <div id="sidebarNav"></div>
+        <button class="advanced-entry" id="advancedEntry">
+          <span>进阶篇</span><span class="advanced-entry-note">9 个常见问题 →</span>
+        </button>
         <div class="side-footer">
           
           <button class="btn" id="resetProgressBtn">重置进度</button>
@@ -1046,7 +1076,7 @@ body{background:#f4f5f1}
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=be1b8b11"></script>
+  <script src="./payload.js?v=e96dd58e"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1221,6 +1251,8 @@ body{background:#f4f5f1}
     }
 
     function renderAll() {
+      const advancedEntry = document.getElementById("advancedEntry");
+      advancedEntry.onclick = () => {renderAdvanced(0); window.scrollTo({top:0,behavior:"smooth"});};
       const c=DATA.center, modal=document.getElementById('updates'), rb=document.getElementById('releaseBtn');
       rb.textContent=c[0];
       rb.onclick=()=>{
@@ -1298,6 +1330,7 @@ body{background:#f4f5f1}
     }
 
     function renderStep(stepId) {
+      document.getElementById("advancedEntry").classList.remove("active");
       const step = DATA.steps.find(s => s.id === stepId) || DATA.steps[0];
       const phase = DATA.phases.find(p => p.id === step.phase);
       const isDone = !!STATE.doneSteps[step.id];
@@ -1519,6 +1552,41 @@ body{background:#f4f5f1}
       };
     }
 
+    
+    function advancedCase(item) {
+      let result = '<p class="advanced-case-label">'+escapeHtml(item.caseName)+'</p><p class="advanced-case-text">'+escapeHtml(item.case)+'</p>';
+      if (item.tiles) {
+        result += '<div class="advanced-tiles">'+item.tiles.map(card => '<div class="advanced-tile '+escapeHtml(card.tone)+'"><span>'+escapeHtml(card.label)+'</span><strong>'+escapeHtml(card.text)+'</strong></div>').join('')+'</div>';
+      }
+      if (item.figures) {
+        result += '<div class="case-figures">'+item.figures.map(fig => '<figure class="substep-figure"><img src="./img/'+escapeHtml(fig.src)+'" alt="'+escapeHtml(fig.caption)+'" data-zoom="1"><figcaption>'+escapeHtml(fig.caption)+'</figcaption></figure>').join('')+'</div>';
+      }
+      return result;
+    }
+    function advancedArticle(item, forPrint=false) {
+      return advancedCase(item) +
+        '<div class="advanced-reason"><h3>为什么</h3><p>'+escapeHtml(item.why)+'</p></div>'+
+        '<div class="advanced-action"><h3>怎么解决</h3><ol>'+item.actions.map(action=>'<li>'+escapeHtml(action)+'</li>').join('')+'</ol></div>'+
+        (item.client ? '<div class="advanced-example"><span>可以这样问</span><p>'+escapeHtml(item.client)+'</p></div>' : '')+
+        '<div class="prompt-box"><div class="prompt-top"><span class="prompt-label">试着交给 Codex</span>'+(forPrint?'':'<button class="prompt-copy-btn" id="advancedCopy">一键复制</button>')+' </div><pre class="prompt-code">'+escapeHtml(item.prompt)+'</pre></div>';
+    }
+    function renderAdvanced(index) {
+      const item = DATA.advanced[index];
+      const main = document.getElementById("mainCard");
+      document.querySelectorAll(".nav-item.active").forEach(el=>el.classList.remove("active"));
+      document.getElementById("advancedEntry").classList.add("active");
+      main.innerHTML = '<div class="step-header"><p class="phase-pill">进阶篇 · 常见问题</p><h2 class="step-h1">九个常见问题</h2></div>'+
+        '<div class="advanced-body"><nav class="advanced-index" aria-label="进阶问题目录">'+ DATA.advanced.map((p,i)=>'<button class="advanced-nav'+(i===index?' active':'')+'" data-advanced="'+i+'" aria-pressed="'+(i===index)+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+escapeHtml(p.nav)+'</button>').join('')+'</nav>'+
+        '<article class="advanced-lesson"><h2>'+escapeHtml(item.title)+'</h2>'+advancedArticle(item)+'</article>'+
+        '<div class="advanced-footer"><button class="btn" id="backBasics">← 返回基础篇</button>'+(index<DATA.advanced.length-1?'<button class="btn btn-primary" id="nextAdvanced">下一个问题 →</button>':'')+'</div></div>';
+      main.querySelectorAll("[data-advanced]").forEach(btn=>btn.onclick=()=>renderAdvanced(Number(btn.dataset.advanced)));
+      main.querySelectorAll("[data-zoom]").forEach(img=>img.onclick=()=>openLightbox(img.src,img.alt));
+      main.querySelector("#advancedCopy").onclick = ()=>copyText(item.prompt,()=>showToast("已复制到剪贴板"));
+      main.querySelector("#backBasics").onclick = ()=> {renderSidebar(); renderStep(STATE.activeStep); window.scrollTo({top:0,behavior:"smooth"});};
+      const next = main.querySelector("#nextAdvanced");
+      if(next) next.onclick=()=> {renderAdvanced(index+1); main.querySelector(".advanced-lesson").scrollIntoView({block:"start",behavior:"smooth"});};
+    }
+
     function renderPrintView() {
       const pv = document.getElementById("printView");
       let html = `<h1>${escapeHtml(DATA.meta.title)}</h1><p>${escapeHtml(DATA.meta.subtitle)}</p><hr/>`;
@@ -1536,6 +1604,7 @@ body{background:#f4f5f1}
         });
         html += `</section>`;
       });
+      html += '<section class="print-step"><h2>进阶篇 · 常见问题</h2>'+DATA.advanced.map(item=>'<h3>'+escapeHtml(item.title)+'</h3>'+advancedArticle(item,true)).join('')+'</section>';
       pv.innerHTML = html;
     }
 
