@@ -1054,7 +1054,7 @@ body{background:#f4f5f1}
       <aside class="sidebar">
         <div id="sidebarNav"></div>
         <button class="advanced-entry" id="advancedEntry">
-          <span>进阶篇</span><span class="advanced-entry-note">9 个常见问题 →</span>
+          <span>进阶篇</span><span class="advanced-entry-note">常见问题 →</span>
         </button>
         <div class="side-footer">
           
@@ -1094,7 +1094,7 @@ body{background:#f4f5f1}
   <div id="toast" class="toast">已复制到剪贴板</div>
 
   <!-- Encrypted Payload -->
-  <script src="./payload.js?v=5ced2715"></script>
+  <script src="./payload.js?v=e8207669"></script>
   <script>
     /* ===== Pure-JS SHA-256 / HMAC-SHA256 / PBKDF2 / Authenticated Stream Decryptor =====
        Works identically on https://*.github.io, http://localhost, AND double-clicked file:// */
@@ -1270,6 +1270,7 @@ body{background:#f4f5f1}
 
     function renderAll() {
       const advancedEntry = document.getElementById("advancedEntry");
+      advancedEntry.querySelector(".advanced-entry-note").textContent = DATA.advanced.length+" 个常见问题 →";
       advancedEntry.onclick = () => {renderAdvanced(0); window.scrollTo({top:0,behavior:"smooth"});};
       const c=DATA.center, modal=document.getElementById('updates'), rb=document.getElementById('releaseBtn');
       rb.textContent=c[0];
@@ -1614,7 +1615,7 @@ body{background:#f4f5f1}
       const main = document.getElementById("mainCard");
       document.querySelectorAll(".nav-item.active").forEach(el=>el.classList.remove("active"));
       document.getElementById("advancedEntry").classList.add("active");
-      main.innerHTML = '<div class="step-header"><p class="phase-pill">进阶篇 · 常见问题</p><h2 class="step-h1">九个常见问题</h2></div>'+
+      main.innerHTML = '<div class="step-header"><p class="phase-pill">进阶篇 · 常见问题</p><h2 class="step-h1">'+DATA.advanced.length+' 个常见问题</h2></div>'+
         '<div class="advanced-body"><nav class="advanced-index" aria-label="进阶问题目录">'+ DATA.advanced.map((p,i)=>'<button class="advanced-nav'+(i===index?' active':'')+'" data-advanced="'+i+'" aria-pressed="'+(i===index)+'"><span>'+String(i+1).padStart(2,"0")+'</span>'+escapeHtml(p.nav)+'</button>').join('')+'</nav>'+
         '<article class="advanced-lesson"><h2>'+escapeHtml(item.title)+'</h2>'+advancedArticle(item)+'</article>'+
         '<div class="advanced-footer"><button class="btn" id="backBasics">← 返回基础篇</button>'+(index<DATA.advanced.length-1?'<button class="btn btn-primary" id="nextAdvanced">下一个问题 →</button>':'')+'</div></div>';
